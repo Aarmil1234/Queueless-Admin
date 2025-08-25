@@ -1,0 +1,520 @@
+@import "bootstrap/scss/bootstrap"; // Import Bootstrap
+
+// Colors & Variables
+$primary: #0a192f; // Sidebar Background
+$secondary: #112240; // Navbar Background
+$accent: #3d5af1; // Highlight Color
+$background: rgba(5,5,150, 0.1); // Page Background
+$text-dark: #1f2937;
+$text-light: #ffffff;
+
+// Global Reset
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background-color: $background !important;
+  display: flex;
+}
+
+// Admin Panel Layout
+.admin-panel {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+}
+
+// Sidebar (Bootstrap-Styled)
+.sidebar {
+  width: 260px;
+  height: 100vh;
+  background-color: $primary;
+  color: $text-light;
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  transition: width 0.3s ease-in-out;
+  padding: 1rem 0;
+
+  &.collapsed {
+    width: 80px;
+  }
+
+  .sidebar-header {
+    text-align: center;
+    font-size: 1.4rem;
+    font-weight: bold;
+    padding: 1.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .menu-items {
+    margin-top: 20px;
+    .nav-link {
+      display: flex;
+      align-items: center;
+      color: $text-light;
+      text-decoration: none;
+      padding: 14px 18px;
+      font-size: 1rem;
+      transition: all 0.3s ease-in-out;
+      border-left: 3px solid #2182ff;
+      margin-top: 10px;
+      border-bottom: 1px solid rgba(255,255,255,0.2);
+      &:hover {
+        background-color: rgba(255, 255, 255, 0.1);
+        border-left: 3px solid $accent;
+      }
+      i {
+        margin-right: 14px;
+      }
+    }
+    .active {
+      background-color: rgba(255, 255, 255, 0.1);
+      border-left: 3px solid $accent;
+    }
+  }
+}
+
+// Navbar (Bootstrap-Styled)
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 60px;
+  background-color: #0a192f;
+  height: 100px;
+  color: $text-light;
+  display: flex;
+  align-items: center;
+  justify-content: end !important;
+  padding: 0 1.5rem !important;
+  transition: left 0.3s ease-in-out;
+
+  &.collapsed {
+    left: 80px;
+    width: calc(100% - 80px);
+  }
+
+  .search {
+    input {
+      border: 1px solid $text-light;
+      background-color: rgba(255, 255, 255, 0.1);
+      color: $text-light;
+      width: 250px;
+    }
+  }
+
+  .user-section {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+
+    .icon {
+      font-size: 1.5rem;
+      cursor: pointer;
+      transition: 0.3s;
+      &:hover {
+        color: $accent;
+      }
+    }
+
+    .profile img {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+    }
+  }
+}
+
+// Main Content
+.main-content {
+  margin-left: 260px;
+  width: calc(100% - 260px);
+  height: calc(100vh - 60px);
+  overflow-y: auto;
+  transition: margin-left 0.3s ease-in-out, width 0.3s ease-in-out;
+
+  &.collapsed {
+    margin-left: 80px;
+    width: calc(100% - 80px);
+  }
+
+  .dashboard {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+
+    .card {
+      background-color: $text-light;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: 0.3s;
+
+      &:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+      }
+
+      .info h3 {
+        font-size: 1.2rem;
+        margin-bottom: 5px;
+      }
+
+      .icon {
+        font-size: 2rem;
+        color: $accent;
+      }
+    }
+  }
+}
+.modern-table {
+    th, td {
+      text-align: center;
+      vertical-align: middle;
+    }
+  
+    th {
+      background-color: #343a40;
+      color: white;
+      font-weight: bold;
+    }
+  
+    tr:nth-child(even) {
+      background-color: #f8f9fa;
+    }
+  
+    .reschedule-icon, .details-icon {
+      width: 30px;
+      height: 30px;
+      cursor: pointer;
+      transition: transform 0.2s ease-in-out;
+  
+      &:hover {
+        transform: scale(1.2);
+      }
+    }
+  }
+  .settings-form {
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  }
+  .appointments-container {
+    padding: 20px;
+    margin: 20px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0px 5px 20px rgba(0, 0, 0, 0.2);
+  }
+  
+  .appointments-table {
+    text-align: center;
+    margin-top: 20px;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  
+  .reschedule-icon {
+    width: 30px;
+    height: 30px;
+    cursor: pointer;
+    transition: transform 0.2s ease-in-out;
+  
+    &:hover {
+      transform: scale(1.2);
+    }
+  }
+  
+  .modal-body {
+    padding: 20px;
+  }
+  
+  .time-inputs {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+  
+    .form-control {
+      width: 100px;
+      text-align: center;
+      font-size: 18px;
+    }
+  
+    span {
+      font-size: 20px;
+      font-weight: bold;
+    }
+  }
+  
+  .modal-header {
+    background: linear-gradient(135deg, #007bff, #6610f2);
+    color: white;
+    border-bottom: none;
+  }
+  
+  button.btn-primary {
+    background: linear-gradient(135deg, #007bff, #6610f2);
+    border: none;
+    transition: all 0.3s ease-in-out;
+    font-weight: bold;
+    padding: 10px 20px;
+    border-radius: 8px;
+  
+    &:hover {
+      background: linear-gradient(135deg, #0056b3, #520dc2);
+      transform: translateY(-2px);
+    }
+  }
+
+  .search-bar input {
+    padding: 0.5rem;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+  }
+  
+
+  /* Modal Base Styling */
+.modal-content {
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+  transform: scale(0.95);
+  animation: modal-appear 0.3s ease forwards;
+}
+
+@keyframes modal-appear {
+  to { transform: scale(1); }
+}
+
+.modal-header {
+  background: linear-gradient(135deg, #4a90e2, #63b3ed);
+  color: white;
+  border-bottom: none;
+  padding: 1.2rem 1.5rem;
+}
+
+.modal-title {
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.3rem;
+}
+
+.modal-title::before {
+  content: "";
+  font-size: 1.4rem;
+}
+
+.modal-header .close {
+  color: white;
+  opacity: 0.8;
+  text-shadow: none;
+  transition: all 0.2s;
+}
+
+.modal-header .close:hover {
+  opacity: 1;
+  transform: rotate(90deg);
+}
+
+.modal-body {
+  padding: 1.8rem;
+  background-color: #f8fafc;
+}
+
+/* Client Details Section */
+.client-details {
+  background-color: white;
+  border-radius: 10px;
+  padding: 1.2rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+  border-left: 4px solid #4a90e2;
+}
+
+.client-details p {
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+}
+
+.client-details strong {
+  color: #3c4858;
+  margin-right: 0.5rem;
+  min-width: 140px;
+}
+
+/* Form Groups */
+.form-group {
+  margin-bottom: 1.5rem;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.form-group:hover {
+  transform: translateX(5px);
+}
+
+.form-label {
+  font-weight: 600;
+  color: #2d3748;
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Form Controls */
+.form-control {
+  border: 2px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 0.75rem;
+  transition: all 0.3s;
+  background-color: white;
+}
+
+.form-control:focus {
+  border-color: #4a90e2;
+  box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.2);
+}
+
+.form-control::placeholder {
+  color: #a0aec0;
+  font-style: italic;
+}
+
+textarea.form-control {
+  resize: none;
+}
+
+/* Custom styling for file input */
+input[type="file"] {
+  border: 2px dashed #cbd5e0;
+  padding: 1.2rem;
+  border-radius: 8px;
+  background-color: #f7fafc;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+input[type="file"]:hover {
+  border-color: #4a90e2;
+  background-color: #ebf4ff;
+}
+
+/* Submit Button */
+.btn-primary {
+  background: linear-gradient(135deg, #4a90e2, #3182ce);
+  border: none;
+  border-radius: 8px;
+  padding: 0.6rem 2rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  box-shadow: 0 4px 12px rgba(49, 130, 206, 0.3);
+  transition: all 0.3s;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(49, 130, 206, 0.4);
+  background: linear-gradient(135deg, #3182ce, #2b6cb0);
+}
+
+.btn-primary:active {
+  transform: translateY(1px);
+}
+
+/* Section-specific colors for visual interest */
+.form-group:nth-child(1) .form-label::before {
+  color: #f56565;
+}
+
+.form-group:nth-child(2) .form-label::before {
+  color: #ed8936;
+}
+
+.form-group:nth-child(3) .form-label::before {
+  color: #38b2ac;
+}
+
+.form-group:nth-child(4) .form-label::before {
+  color: #4c51bf;
+}
+
+.form-group:nth-child(5) .form-label::before {
+  color: #9f7aea;
+}
+
+.form-group:nth-child(6) .form-label::before {
+  color: #667eea;
+}
+
+/* Emergency Highlight */
+p:contains("Emergency: Yes") strong {
+  color: #e53e3e;
+}
+
+/* When form is invalid */
+.form-control:invalid:not(:placeholder-shown) {
+  border-color: #fc8181;
+  background-color: #fff5f5;
+}
+
+/* Success Alert Styling */
+.alert {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  padding: 1rem;
+  border-radius: 8px;
+  animation: slide-in 0.5s ease;
+  z-index: 2000;
+}
+
+@keyframes slide-in {
+  from { transform: translateX(100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+.alert-success {
+  background-color: #c6f6d5;
+  border-left: 4px solid #48bb78;
+  color: #276749;
+}
+.navbar{
+  position: fixed;
+  top: 0;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .modal-body {
+    padding: 1.2rem;
+  }
+  
+  .client-details strong {
+    min-width: 120px;
+  }
+  
+  .btn-primary {
+    width: 100%;
+  }
+}
+  
